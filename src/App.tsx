@@ -64,6 +64,7 @@ const content = {
     safety: "Climbing involves risk. Conditions and access rules change—check local information, use appropriate equipment and climb within your experience.",
     footerLine: "Climb curious. Leave the rock better.",
     photoCredit: "Stock photography via Unsplash",
+    privacy: "Privacy policy",
     empty: "More stories are being chalked up for this theme.",
   },
   fr: {
@@ -126,6 +127,7 @@ const content = {
     safety: "L'escalade comporte des risques. Les conditions et règles d'accès évoluent : consultez les informations locales, utilisez un équipement adapté et grimpez selon votre expérience.",
     footerLine: "Grimpez curieux. Respectez le rocher.",
     photoCredit: "Photographies issues d'Unsplash",
+    privacy: "Confidentialité",
     empty: "D'autres histoires sont en préparation pour ce thème.",
   },
 };
@@ -240,7 +242,10 @@ export default function App() {
       <footer>
         <a className="brand footer-brand" href="#top"><span className="brand-mark">GT</span><span><strong>Grip Theory</strong><small>BY JYO</small></span></a>
         <p>{copy.footerLine}</p>
-        <a href="https://unsplash.com/s/photos/rock-climbing" target="_blank" rel="noreferrer">{copy.photoCredit} ↗</a>
+        <div className="footer-links">
+          <a href="https://unsplash.com/s/photos/rock-climbing" target="_blank" rel="noreferrer">{copy.photoCredit} ↗</a>
+          <a href="./privacy.html">{copy.privacy}</a>
+        </div>
       </footer>
     </main>
   );

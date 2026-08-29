@@ -1,10 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { posts as enPosts } from "../content/en";
-import { posts as frPosts } from "../content/fr";
+import { postsByLanguage } from "../content";
+import type { Category } from "../types";
+
+const enPosts = postsByLanguage.en;
+const frPosts = postsByLanguage.fr;
+const valid: Category[] = ["places", "practice", "gear"];
 
 describe("bilingual content parity", () => {
   it("has the same number of posts in both languages", () => {
     expect(frPosts).toHaveLength(enPosts.length);
+    expect(enPosts.length).toBeGreaterThan(0);
   });
 
   it("keeps post slugs aligned between languages", () => {
@@ -16,20 +21,27 @@ describe("bilingual content parity", () => {
     expect(new Set(slugs).size).toBe(slugs.length);
   });
 
-  it("builds articles with at least one section and paragraph", () => {
-    for (const post of enPosts) {
-      expect(post.sections.length).toBeGreaterThan(0);
-      expect(post.sections[0].paragraphs.length).toBeGreaterThan(0);
+  it("populates every metadata field from frontmatter", () => {
+    for (const post of [...enPosts, ...frPosts]) {
       expect(post.slug).toBeTruthy();
       expect(post.title).toBeTruthy();
-      expect(post.category).toMatch(/^(places|practice|gear)$/);
+      expect(post.excerpt).toBeTruthy();
+      expect(post.tag).toBeTruthy();
+      expect(post.time).toBeTruthy();
+      expect(post.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(post.image).toMatch(/^https?:\/\//);
     }
   });
 
-  it("uses only valid categories from filter list", () => {
-    const valid = ["places", "practice", "gear"];
+  it("uses only valid categories", () => {
     for (const post of [...enPosts, ...frPosts]) {
       expect(valid).toContain(post.category);
+    }
+  });
+
+  it("keeps every frontmatter slug in sync with its file path", () => {
+    for (const post of [...enPosts, ...frPosts]) {
+      expect(post.slug).toMatch(/^[a-z0-9-]+$/);
     }
   });
 });

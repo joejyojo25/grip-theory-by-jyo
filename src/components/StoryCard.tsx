@@ -31,7 +31,7 @@ export default function StoryCard({
           </span>
         </div>
         <h3>{post.title}</h3>
-        <p>{post.body}</p>
+        <p>{post.excerpt}</p>
         <span className="read-more">{copy.article.readMore} ↗</span>
       </Link>
     </article>

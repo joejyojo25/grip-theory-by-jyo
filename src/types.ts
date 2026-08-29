@@ -7,15 +7,10 @@ export interface Post {
   category: Category;
   tag: string;
   title: string;
-  body: string;
+  excerpt: string;
   time: string;
   image: string;
   alt: string;
   date: string;
-  sections: PostSection[];
-}
-
-export interface PostSection {
-  heading: string;
-  paragraphs: string[];
+  markdown: string;
 }

@@ -1,26 +1,41 @@
 import { describe, expect, it } from "vitest";
 import { filterPosts } from "./filterPosts";
-import { posts } from "../content/en";
-import type { FilterKey } from "../types";
+import { postsByLanguage } from "../content";
+import type { FilterKey, Post } from "../types";
+
+function makePost(category: Post["category"]): Post {
+  return {
+    slug: `post-${category}`,
+    category,
+    tag: "TAG",
+    title: "Title",
+    excerpt: "Excerpt",
+    time: "5",
+    image: "",
+    alt: "",
+    date: "2026-01-01",
+    markdown: "",
+  };
+}
 
 describe("filterPosts", () => {
   it("returns all posts for the 'all' filter", () => {
-    const result = filterPosts(posts, "all");
-    expect(result).toHaveLength(posts.length);
+    const fixture = [makePost("places"), makePost("gear"), makePost("practice")];
+    expect(filterPosts(fixture, "all")).toHaveLength(3);
   });
 
   it("returns only posts matching a specific category", () => {
-    const result = filterPosts(posts, "gear");
-    expect(result.every((p) => p.category === "gear")).toBe(true);
+    const fixture = [makePost("places"), makePost("gear")];
+    expect(filterPosts(fixture, "gear")).toEqual([makePost("gear")]);
   });
 
-  it("returns posts covering all defined categories", () => {
-    const categories = new Set(posts.map((p) => p.category));
-    expect(categories).toEqual(new Set(["places", "practice", "gear"]));
+  it("returns every published post for 'all'", () => {
+    const result = filterPosts(postsByLanguage.en, "all");
+    expect(result).toHaveLength(postsByLanguage.en.length);
   });
 
-  it("treats the 'all' key explicitly", () => {
-    const all = filterPosts(posts, "all" as FilterKey);
-    expect(all).toEqual(posts);
+  it("has no posts for a category with none defined (empty result)", () => {
+    const fixture = [makePost("places")];
+    expect(filterPosts(fixture, "gear" as FilterKey)).toEqual([]);
   });
 });

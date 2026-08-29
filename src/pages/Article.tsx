@@ -1,4 +1,5 @@
 import { Link, useParams } from "react-router-dom";
+import ReactMarkdown from "react-markdown";
 import { useLanguage } from "../context/useLanguage";
 import { content, postsByLanguage } from "../content";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
@@ -10,7 +11,12 @@ export default function Article() {
   const posts = postsByLanguage[language];
   const post = posts.find((p) => p.slug === slug);
 
-  useDocumentTitle(post ? `${post.title} — Grip Theory by Jyo` : "Grip Theory by Jyo");
+  useDocumentTitle(
+    post ? `${post.title} — Grip Theory by Jyo` : "Grip Theory by Jyo",
+    post?.excerpt,
+    post?.image,
+    post ? `https://joejyojo25.github.io/grip-theory-by-jyo/#/post/${post.slug}` : undefined,
+  );
 
   const jsonLd = post
     ? {
@@ -19,7 +25,7 @@ export default function Article() {
         headline: post.title,
         image: post.image,
         datePublished: post.date,
-        description: post.body,
+        description: post.excerpt,
         inLanguage: language.toUpperCase(),
         author: { "@type": "Person", name: "Jyo" },
       }
@@ -49,14 +55,13 @@ export default function Article() {
             <img src={post.image} alt={post.alt} />
           </div>
           <div className="article-body">
-            {post.sections.map((section) => (
-              <div className="article-section" key={section.heading}>
-                <h3>{section.heading}</h3>
-                {section.paragraphs.map((paragraph, index) => (
-                  <p key={index}>{paragraph}</p>
-                ))}
-              </div>
-            ))}
+            <ReactMarkdown
+              components={{
+                h2: ({ children }) => <h3>{children}</h3>,
+              }}
+            >
+              {post.markdown}
+            </ReactMarkdown>
             <Link className="primary-cta" to="/#journal">
               {copy.article.back}
               <span aria-hidden="true">↘</span>

@@ -208,6 +208,8 @@ footer > p { margin: 0; color: var(--moss); font-family: "Barlow Condensed", san
 }
 .skip-link:focus-visible { left: 0; }
 
+.route-loading { min-height: 60vh; background: var(--paper); }
+
 .article-page { background: var(--paper); color: var(--ink); }
 .article { padding: clamp(120px, 12vw, 180px) clamp(22px, 6vw, 94px) clamp(78px, 10vw, 150px); max-width: 1240px; margin: 0 auto; }
 .article-heading { margin-bottom: 44px; }
@@ -216,8 +218,7 @@ footer > p { margin: 0; color: var(--moss); font-family: "Barlow Condensed", san
 .article-hero { overflow: hidden; margin-bottom: 56px; }
 .article-hero img { width: 100%; height: auto; filter: saturate(.68); }
 .article-body { max-width: 760px; margin: 0 auto; }
-.article-section { margin-bottom: 48px; }
-.article-section h3 {
+.article-body h3 {
   margin: 0 0 18px;
   font-family: "Barlow Condensed", sans-serif;
   font-size: clamp(1.9rem, 3.4vw, 2.6rem);
@@ -225,7 +226,8 @@ footer > p { margin: 0; color: var(--moss); font-family: "Barlow Condensed", san
   text-transform: uppercase;
   letter-spacing: -.02em;
 }
-.article-section p { margin: 0 0 18px; color: rgba(23, 28, 23, .85); font-size: 1.08rem; line-height: 1.8; }
+.article-body h3 { margin-top: 48px; }
+.article-body p { margin: 0 0 18px; color: rgba(23, 28, 23, .85); font-size: 1.08rem; line-height: 1.8; }
 .article-body .primary-cta { margin-top: 20px; }
 .article-not-found { display: flex; min-height: 70vh; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 120px 22px; text-align: center; }
 .article-not-found h2 { margin: 0; font-family: "Barlow Condensed", sans-serif; font-size: clamp(3rem, 7vw, 5rem); text-transform: uppercase; }

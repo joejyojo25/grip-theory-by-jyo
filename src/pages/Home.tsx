@@ -1,18 +1,39 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
+import { useSearchParams } from "react-router-dom";
 import type { FilterKey } from "../types";
 import { useLanguage } from "../context/useLanguage";
 import { content } from "../content";
 import { postsByLanguage } from "../content";
 import { filterPosts } from "../lib/filterPosts";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import StoryCard from "../components/StoryCard";
+
+const VALID_FILTERS: FilterKey[] = ["all", "places", "practice", "gear"];
 
 export default function Home() {
   const { language } = useLanguage();
   const copy = content[language];
   const posts = postsByLanguage[language];
-  const [filter, setFilter] = useState<FilterKey>("all");
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  useDocumentTitle("Grip Theory by Jyo — Climbing France", copy.journalIntro);
+
+  const rawFilter = searchParams.get("category") ?? "all";
+  const filter: FilterKey = VALID_FILTERS.includes(rawFilter as FilterKey)
+    ? (rawFilter as FilterKey)
+    : "all";
 
   const filteredCards = useMemo(() => filterPosts(posts, filter), [filter, posts]);
+
+  const setFilter = (key: FilterKey) => {
+    const next = new URLSearchParams(searchParams);
+    if (key === "all") {
+      next.delete("category");
+    } else {
+      next.set("category", key);
+    }
+    setSearchParams(next, { replace: false });
+  };
 
   return (
     <>

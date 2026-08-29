@@ -2,11 +2,8 @@ import { Link, useParams } from "react-router-dom";
 import { useLanguage } from "../context/useLanguage";
 import { content, postsByLanguage } from "../content";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
+import { homeUrl, postUrl } from "../lib/urls";
 import BlockRenderer from "../components/BlockRenderer";
-
-function siteUrl(slug: string): string {
-  return `https://joejyojo25.github.io/grip-theory-by-jyo/#/post/${slug}`;
-}
 
 export default function Article() {
   const { slug } = useParams<{ slug: string }>();
@@ -15,12 +12,19 @@ export default function Article() {
   const posts = postsByLanguage[language];
   const post = posts.find((p) => p.slug === slug);
 
-  useDocumentTitle(
-    post ? `${post.title} - Grip Theory by Jyo` : "Grip Theory by Jyo",
-    post?.excerpt,
-    post?.image,
-    post ? siteUrl(post.slug) : undefined,
-  );
+  useDocumentTitle({
+    title: post ? `${post.title} - Grip Theory by Jyo` : "Grip Theory by Jyo",
+    description: post?.excerpt,
+    image: post?.image,
+    url: post ? postUrl(language, post.slug) : homeUrl(language),
+    lang: language,
+    alternateUrls: post
+      ? {
+          en: postUrl("en", post.slug),
+          fr: postUrl("fr", post.slug),
+        }
+      : undefined,
+  });
 
   if (!post) {
     return (
@@ -28,7 +32,7 @@ export default function Article() {
         <div className="article-not-found">
           <p className="eyebrow">404</p>
           <h2>{language === "en" ? "Story not found." : "Histoire introuvable."}</h2>
-          <Link className="primary-cta" to="/#journal">
+          <Link className="primary-cta" to={`/${language}/#journal`}>
             {copy.article.back}
             <span aria-hidden="true">↘</span>
           </Link>
@@ -49,9 +53,9 @@ export default function Article() {
     publisher: {
       "@type": "Organization",
       name: "Grip Theory by Jyo",
-      logo: { "@type": "ImageObject", url: `${siteUrl("")}og.png` },
+      logo: { "@type": "ImageObject", url: postUrl(language, "").replace(/\/post\/$/, "/og.png") },
     },
-    mainEntityOfPage: siteUrl(post.slug),
+    mainEntityOfPage: postUrl(language, post.slug),
   };
 
   const faqLd =
@@ -74,7 +78,7 @@ export default function Article() {
           .filter((p): p is NonNullable<typeof p> => Boolean(p))
       : [];
 
-  const shareUrl = siteUrl(post.slug);
+  const shareUrl = postUrl(language, post.slug);
   const shareText = encodeURIComponent(post.title);
 
   return (
@@ -122,7 +126,7 @@ export default function Article() {
               <p className="eyebrow">{copy.article.related}</p>
               <div className="related-grid">
                 {related.map((r) => (
-                  <Link key={r.slug} className="related-card" to={`/post/${r.slug}`}>
+                  <Link key={r.slug} className="related-card" to={`/${language}/post/${r.slug}`}>
                     <span className="read-more">{copy.article.readMore} ↘</span>
                     <h3>{r.title}</h3>
                   </Link>
@@ -157,7 +161,7 @@ export default function Article() {
             </a>
           </div>
 
-          <Link className="primary-cta" to="/#journal">
+          <Link className="primary-cta" to={`/${language}/#journal`}>
             {copy.article.back}
             <span aria-hidden="true">↘</span>
           </Link>

@@ -1,6 +1,7 @@
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
+import seoPlugin from "./seo-plugin";
 
 const base = process.env.GITHUB_ACTIONS ? "/grip-theory-by-jyo/" : "/";
 
@@ -30,6 +31,7 @@ export default defineConfig({
   plugins: [
     react(),
     ga4Plugin(),
+    seoPlugin(),
     VitePWA({
       registerType: "autoUpdate",
       includeAssets: ["favicon.svg"],

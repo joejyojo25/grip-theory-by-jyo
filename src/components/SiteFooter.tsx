@@ -8,7 +8,7 @@ export default function SiteFooter({ showBrand = true }: { showBrand?: boolean }
   return (
     <footer>
       {showBrand ? (
-        <a className="brand footer-brand" href="#top">
+        <a className="brand footer-brand" href={`/${language}/#top`}>
           <span className="brand-mark">GT</span>
           <span>
             <strong>Grip Theory</strong>

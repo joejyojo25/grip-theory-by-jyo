@@ -6,6 +6,7 @@ import { content } from "../content";
 import { postsByLanguage } from "../content";
 import { filterPosts } from "../lib/filterPosts";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
+import { SITE_BASE, homeUrl } from "../lib/urls";
 import StoryCard from "../components/StoryCard";
 import Newsletter from "../components/Newsletter";
 
@@ -17,7 +18,14 @@ export default function Home() {
   const posts = postsByLanguage[language];
   const [searchParams, setSearchParams] = useSearchParams();
 
-  useDocumentTitle("Grip Theory by Jyo - Climbing France", copy.journalIntro);
+  useDocumentTitle({
+    title: "Grip Theory by Jyo - Climbing France",
+    description: copy.journalIntro,
+    url: homeUrl(language),
+    lang: language,
+    alternateUrls: { en: homeUrl("en"), fr: homeUrl("fr") },
+    image: `${SITE_BASE}/og.png`,
+  });
 
   const rawFilter = searchParams.get("category") ?? "all";
   const filter: FilterKey = VALID_FILTERS.includes(rawFilter as FilterKey)
@@ -43,7 +51,7 @@ export default function Home() {
           <p className="eyebrow">{copy.eyebrow}</p>
           <h1>{copy.title}</h1>
           <p className="hero-intro">{copy.intro}</p>
-          <a className="primary-cta" href="#journal">
+          <a className="primary-cta" href={`/${language}/#journal`}>
             {copy.cta}
             <span aria-hidden="true">↘</span>
           </a>

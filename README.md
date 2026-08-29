@@ -4,7 +4,7 @@ A bilingual English/French rock-climbing journal built with React, Vite and Type
 
 ## Tech stack
 
-- **React 19** + **React Router v7** (hash routing, safe for GitHub Pages)
+- **React 19** + **React Router v7** (clean language-prefixed paths: `/en`, `/fr`, `/en/post/<slug>`; GitHub Pages deep links handled via `404.html` redirect)
 - **Vite 8** + TypeScript
 - **react-markdown** for rendering posts
 - **vite-plugin-pwa** for offline support (service worker)

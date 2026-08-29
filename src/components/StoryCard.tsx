@@ -15,7 +15,9 @@ export default function StoryCard({
   const { language } = useLanguage();
   const copy = content[language];
 
-  const to = category === "all" ? `/post/${post.slug}` : `/post/${post.slug}?category=${category}`;
+  const to =
+    `/${language}/post/${post.slug}` +
+    (category === "all" ? "" : `?category=${category}`);
 
   return (
     <article className="story-card">

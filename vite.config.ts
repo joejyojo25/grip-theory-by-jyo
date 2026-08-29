@@ -1,13 +1,35 @@
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
 
 const base = process.env.GITHUB_ACTIONS ? "/grip-theory-by-jyo/" : "/";
 
+const GA_TAG = "G-0000000000";
+
+function ga4Plugin(): Plugin {
+  const id = process.env.VITE_GA_ID ?? GA_TAG;
+  if (!id || id === GA_TAG || id === "") {
+    return { name: "ga4-inject" };
+  }
+  const inline = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${id}');`;
+  const script = `<script async src="https://www.googletagmanager.com/gtag/js?id=${id}"></script><script>${inline}</script>`;
+  return {
+    name: "ga4-inject",
+    apply: "build",
+    transformIndexHtml: {
+      order: "post",
+      handler(html) {
+        return html.replace("</head>", `${script}</head>`);
+      },
+    },
+  };
+}
+
 export default defineConfig({
   base,
   plugins: [
     react(),
+    ga4Plugin(),
     VitePWA({
       registerType: "autoUpdate",
       includeAssets: ["favicon.svg"],

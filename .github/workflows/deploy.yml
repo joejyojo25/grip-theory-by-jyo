@@ -32,6 +32,8 @@ jobs:
         run: npm install --include=optional
       - name: Build
         run: npm run build
+        env:
+          VITE_GA_ID: ${{ vars.GA_ID }}
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

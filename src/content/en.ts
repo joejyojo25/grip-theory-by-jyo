@@ -33,6 +33,15 @@ export interface SiteCopy {
     agencyText: string;
     readMore: string;
   };
+  newsletter: {
+    kicker: string;
+    title: string;
+    body: string;
+    placeholder: string;
+    button: string;
+    success: string;
+    error: string;
+  };
 }
 
 export const en: SiteCopy = {
@@ -77,5 +86,14 @@ export const en: SiteCopy = {
     back: "Back to the journal",
     agencyText: "Words & fieldwork by Jyo",
     readMore: "Read the story",
+  },
+  newsletter: {
+    kicker: "FIELD LETTER",
+    title: "A quiet letter from the rock.",
+    body: "Field notes, new routes and gear finds, sent occasionally. No noise - unsubscribe any time.",
+    placeholder: "you@example.com",
+    button: "Subscribe",
+    success: "Thanks - the next letter is on its way.",
+    error: "Something went wrong. Please try again.",
   },
 };

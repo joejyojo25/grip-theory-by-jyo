@@ -194,6 +194,50 @@ footer > p { margin: 0; color: var(--moss); font-family: "Barlow Condensed", san
 .footer-links a { color: rgba(244,240,230,.75); font-size: .62rem; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; }
 .footer-links a:hover, .footer-links a:focus-visible { color: var(--paper); }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.newsletter { background: var(--ink); color: var(--paper); }
+.newsletter-inner { display: grid; grid-template-columns: minmax(280px,1fr) minmax(320px,.9fr); gap: clamp(40px,6vw,80px); align-items: center; }
+.newsletter-copy h2 { margin: 0; font-family: "Barlow Condensed", sans-serif; font-size: clamp(2.4rem,4.5vw,4rem); line-height: .92; text-transform: uppercase; letter-spacing: -.03em; }
+.newsletter-copy > p:last-child { margin: 20px 0 0; color: rgba(244,240,230,.78); line-height: 1.65; }
+.newsletter-form { display: flex; flex-direction: column; gap: 14px; }
+.newsletter-form input {
+  width: 100%;
+  padding: 16px 18px;
+  border: 1px solid rgba(244,240,230,.35);
+  border-radius: 0;
+  background: transparent;
+  color: var(--paper);
+  font: inherit;
+}
+.newsletter-form input:focus-visible { outline: 2px solid var(--orange); }
+.newsletter-form button {
+  padding: 16px 20px;
+  border: 1px solid var(--paper);
+  background: transparent;
+  color: var(--paper);
+  cursor: pointer;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: .72rem;
+  transition: background 180ms ease, color 180ms ease;
+}
+.newsletter-form button:hover:not(:disabled), .newsletter-form button:focus-visible { background: var(--paper); color: var(--ink); }
+.newsletter-form button:disabled { opacity: .6; cursor: default; }
+.newsletter-status { margin: 0; font-size: .8rem; }
+.newsletter-status.ok { color: var(--moss); }
+.newsletter-status.err { color: var(--orange); }
+
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -239,6 +283,7 @@ footer > p { margin: 0; color: var(--moss); font-family: "Barlow Condensed", san
   .hero-copy { min-height: 70vh; }
   .hero-image-wrap { min-height: 66vh; }
   .section-heading, .themes, .about { grid-template-columns: 1fr; }
+  .newsletter-inner { grid-template-columns: 1fr; }
   .section-heading { gap: 28px; }
   .story-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .themes { gap: 55px; }

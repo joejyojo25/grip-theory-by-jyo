@@ -43,4 +43,13 @@ export const fr: SiteCopy = {
     agencyText: "Textes & terrain par Jyo",
     readMore: "Lire l'article",
   },
+  newsletter: {
+    kicker: "LETTRE DE TERRAIN",
+    title: "Une lettre tranquille depuis la roche.",
+    body: "Notes de terrain, nouvelles voies et coups de c\u0153ur mat\u00e9riel, envoy\u00e9s de temps en temps. Sans bruit - d\u00e9sabonnement \u00e0 tout moment.",
+    placeholder: "vous@exemple.fr",
+    button: "S'abonner",
+    success: "Merci - la prochaine lettre arrive bient\u00f4t.",
+    error: "Une erreur est survenue. Veuillez r\u00e9essayer.",
+  },
 };

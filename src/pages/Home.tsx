@@ -7,6 +7,7 @@ import { postsByLanguage } from "../content";
 import { filterPosts } from "../lib/filterPosts";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import StoryCard from "../components/StoryCard";
+import Newsletter from "../components/Newsletter";
 
 const VALID_FILTERS: FilterKey[] = ["all", "places", "practice", "gear"];
 
@@ -124,6 +125,8 @@ export default function Home() {
           <p className="about-note">{copy.aboutNote}</p>
         </div>
       </section>
+
+      <Newsletter />
 
       <div className="safety-note">
         <span aria-hidden="true">!</span>

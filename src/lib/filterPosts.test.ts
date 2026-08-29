@@ -15,6 +15,7 @@ function makePost(category: Post["category"]): Post {
     alt: "",
     date: "2026-01-01",
     markdown: "",
+    blocks: [],
   };
 }
 

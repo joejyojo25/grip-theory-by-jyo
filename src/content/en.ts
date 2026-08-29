@@ -32,6 +32,11 @@ export interface SiteCopy {
     back: string;
     agencyText: string;
     readMore: string;
+    toc: string;
+    faq: string;
+    related: string;
+    authorKicker: string;
+    share: string;
   };
   newsletter: {
     kicker: string;
@@ -86,6 +91,11 @@ export const en: SiteCopy = {
     back: "Back to the journal",
     agencyText: "Words & fieldwork by Jyo",
     readMore: "Read the story",
+    toc: "On this page",
+    faq: "Common questions",
+    related: "Keep reading",
+    authorKicker: "ABOUT THE WRITER",
+    share: "Share",
   },
   newsletter: {
     kicker: "FIELD LETTER",

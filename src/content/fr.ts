@@ -42,6 +42,11 @@ export const fr: SiteCopy = {
     back: "Retour au journal",
     agencyText: "Textes & terrain par Jyo",
     readMore: "Lire l'article",
+    toc: "Sur cette page",
+    faq: "Questions fr\u00e9quentes",
+    related: "Continuer la lecture",
+    authorKicker: "\u00c0 PROPOS DE L'AUTEUR",
+    share: "Partager",
   },
   newsletter: {
     kicker: "LETTRE DE TERRAIN",

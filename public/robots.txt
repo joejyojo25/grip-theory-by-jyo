@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://joejyojo25.github.io/grip-theory-by-jyo/sitemap.xml

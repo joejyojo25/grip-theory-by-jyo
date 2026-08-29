@@ -12,7 +12,7 @@ export default function Article() {
   const post = posts.find((p) => p.slug === slug);
 
   useDocumentTitle(
-    post ? `${post.title} — Grip Theory by Jyo` : "Grip Theory by Jyo",
+    post ? `${post.title} - Grip Theory by Jyo` : "Grip Theory by Jyo",
     post?.excerpt,
     post?.image,
     post ? `https://joejyojo25.github.io/grip-theory-by-jyo/#/post/${post.slug}` : undefined,

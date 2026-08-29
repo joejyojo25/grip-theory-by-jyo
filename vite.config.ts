@@ -15,7 +15,7 @@ export default defineConfig({
         name: "Grip Theory by Jyo",
         short_name: "Grip Theory",
         description:
-          "Bilingual English/French rock-climbing journal by Jyo — stories, field notes and practical guides from France.",
+          "Bilingual English/French rock-climbing journal by Jyo - stories, field notes and practical guides from France.",
         theme_color: "#171c17",
         background_color: "#171c17",
         display: "standalone",

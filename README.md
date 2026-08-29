@@ -60,7 +60,7 @@ excerpt: One-sentence summary shown on the journal card.
 Body text as normal Markdown...
 ```
 
-The build auto-discovers posts via `import.meta.glob` (`src/content/loadPosts.ts`) and groups them by language from their file path. Keep the same slug in both languages so the bilingual switching stays in sync — the test suite enforces parity between `en/` and `fr/`.
+The build auto-discovers posts via `import.meta.glob` (`src/content/loadPosts.ts`) and groups them by language from their file path. Keep the same slug in both languages so the bilingual switching stays in sync - the test suite enforces parity between `en/` and `fr/`.
 
 ## Structure
 

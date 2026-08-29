@@ -9,7 +9,7 @@ export const fr: SiteCopy = {
   cta: "Explorer le journal",
   switchLabel: "Read in English",
   imageAlt: "Un grimpeur évoluant sur une paroi rocheuse ensoleillée",
-  imageNote: "01 — GRIMPER AVEC INTENTION",
+  imageNote: "01 - GRIMPER AVEC INTENTION",
   journalKicker: "SUR LE TERRAIN",
   journalTitle: "La France verticale, une histoire à la fois.",
   journalIntro:

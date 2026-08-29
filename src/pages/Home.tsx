@@ -16,7 +16,7 @@ export default function Home() {
   const posts = postsByLanguage[language];
   const [searchParams, setSearchParams] = useSearchParams();
 
-  useDocumentTitle("Grip Theory by Jyo — Climbing France", copy.journalIntro);
+  useDocumentTitle("Grip Theory by Jyo - Climbing France", copy.journalIntro);
 
   const rawFilter = searchParams.get("category") ?? "all";
   const filter: FilterKey = VALID_FILTERS.includes(rawFilter as FilterKey)

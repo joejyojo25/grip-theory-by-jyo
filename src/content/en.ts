@@ -44,7 +44,7 @@ export const en: SiteCopy = {
   cta: "Explore the journal",
   switchLabel: "Lire en français",
   imageAlt: "A climber moving across a sunlit rock face",
-  imageNote: "01 — MOVE WITH INTENT",
+  imageNote: "01 - MOVE WITH INTENT",
   journalKicker: "FROM THE FIELD",
   journalTitle: "Climbing France, one story at a time.",
   journalIntro:
@@ -68,7 +68,7 @@ export const en: SiteCopy = {
     "Grip Theory by Jyo starts with a favourite hobby and a simple idea: collect useful, honest and inspiring climbing content in one place. From a new crag in France to the piece of gear that quietly improves a day out, every subject has a place here.",
   aboutNote: "New stories will be added as the project grows.",
   safety:
-    "Climbing involves risk. Conditions and access rules change—check local information, use appropriate equipment and climb within your experience.",
+    "Climbing involves risk. Conditions and access rules change-check local information, use appropriate equipment and climb within your experience.",
   footerLine: "Climb curious. Leave the rock better.",
   photoCredit: "Stock photography via Unsplash",
   privacy: "Privacy policy",
